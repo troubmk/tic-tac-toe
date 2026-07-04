@@ -8,7 +8,10 @@ function Game() {
 
   //Declaring a Winner
   useEffect(() => {
-    "Your code here";
+    const winnerResult = calculateWinner(squares);
+    if (winnerResult) {
+      setWinner(winnerResult);
+    }
   }, [squares]);
 
   //function to check if a player has won.
@@ -40,12 +43,21 @@ function Game() {
 
   //Handle player
   const handleClick = (i) => {
-    "Your code here";
+    if (winner) return;
+    if (squares[i]) return;
+    setXIsNext(!xIsNext);
+    // const newSquares = [...squares];
+    // newSquares[i] = xIsNext ? "X" : "O"; 
+    // setSquares(newSquares);
+    squares[i] = xIsNext ? "X" : "O";
+    setSquares(squares);
   };
 
   //Restart game
   const handlRestart = () => {
-    "Your code here";
+    setSquares(Array(9).fill(null));
+    setXIsNext(true);
+    setWinner(null);
   };
 
   return (
@@ -53,9 +65,9 @@ function Game() {
       <h2 className="result">Winner is: {winner ? winner : "N/N"}</h2>
       <div className="game">
         <span className="player">Next player is: {xIsNext ? "X" : "O"}</span>
-        <Board squares={"Your code here"} handleClick={"Your code here"} />
+        <Board squares={squares} handleClick={handleClick} />
       </div>
-      <button onClick={"Your code here"} className="restart-btn">
+      <button onClick={handlRestart} className="restart-btn">
         Restart
       </button>
     </div>
@@ -63,3 +75,4 @@ function Game() {
 }
 
 export default Game;
+
