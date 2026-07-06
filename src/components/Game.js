@@ -9,9 +9,7 @@ function Game() {
   //Declaring a Winner
   useEffect(() => {
     const winnerResult = calculateWinner(squares);
-    if (winnerResult) {
-      setWinner(winnerResult);
-    }
+    setWinner(winnerResult);
   }, [squares]);
 
   //function to check if a player has won.
@@ -46,11 +44,11 @@ function Game() {
     if (winner) return;
     if (squares[i]) return;
     setXIsNext(!xIsNext);
-    // const newSquares = [...squares];
-    // newSquares[i] = xIsNext ? "X" : "O"; 
-    // setSquares(newSquares);
-    squares[i] = xIsNext ? "X" : "O";
-    setSquares(squares);
+    const newSquares = [...squares];
+    newSquares[i] = xIsNext ? "X" : "O"; 
+    setSquares(newSquares);
+    // squares[i] = xIsNext ? "X" : "O";
+    // setSquares(squares);
   };
 
   //Restart game
